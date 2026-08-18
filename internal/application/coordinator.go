@@ -65,19 +65,13 @@ var evaluators = map[string]func(policy.Context) (policy.Result, error){
 	"BatchReportsPartialFailure":        policy.EvaluateBatchReportsPartialFailure,
 	"AuditBelongsToTransaction":         policy.EvaluateAuditBelongsToTransaction,
 	"AuditSequenceIsStable":             policy.EvaluateAuditSequenceIsStable,
-	"TenantBoundaryIsPreserved": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateTenantBoundaryIsPreserved(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
-	"ContextDeadlineIsForwarded":     policy.EvaluateContextDeadlineIsForwarded,
-	"RepositoryResultIsIsolated":     policy.EvaluateRepositoryResultIsIsolated,
-	"RecoveredMetadataIsInitialized": policy.EvaluateRecoveredMetadataIsInitialized,
-	"WorkerStopsOnCancellation":      policy.EvaluateWorkerStopsOnCancellation,
-	"ResourceReleaseIsReported":      policy.EvaluateResourceReleaseIsReported,
-	"DeploymentPriorityIsStable":     policy.EvaluateDeploymentPriorityIsStable,
+	"TenantBoundaryIsPreserved":         policy.EvaluateTenantBoundaryIsPreserved,
+	"ContextDeadlineIsForwarded":        policy.EvaluateContextDeadlineIsForwarded,
+	"RepositoryResultIsIsolated":        policy.EvaluateRepositoryResultIsIsolated,
+	"RecoveredMetadataIsInitialized":    policy.EvaluateRecoveredMetadataIsInitialized,
+	"WorkerStopsOnCancellation":         policy.EvaluateWorkerStopsOnCancellation,
+	"ResourceReleaseIsReported":         policy.EvaluateResourceReleaseIsReported,
+	"DeploymentPriorityIsStable":        policy.EvaluateDeploymentPriorityIsStable,
 }
 
 func Rules() []string {

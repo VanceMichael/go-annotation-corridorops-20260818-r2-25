@@ -15,12 +15,9 @@ func EvaluateTenantBoundaryIsPreserved(ctx Context) (Result, error) {
 	if ctx.RelatedID != ctx.TenantID {
 		return deny("tenant_boundary", "related resource belongs to another tenant"), nil
 	}
-	for index, tenant := range ctx.Labels {
-		if index > 0 {
-			break
-		}
+	for _, tenant := range ctx.Labels {
 		if tenant != ctx.TenantID {
-			return deny("tenant_boundary", "first query resource belongs to another tenant"), nil
+			return deny("tenant_boundary", "query returned a resource from another tenant"), nil
 		}
 	}
 	if ctx.Metadata["audit_tenant"] != ctx.TenantID {
